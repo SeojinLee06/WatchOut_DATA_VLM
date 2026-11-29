@@ -1,125 +1,67 @@
-# Data Preprocessing
+# 데이터 전처리
 
-CCTV 영상 데이터를 선별하고, XML 어노테이션을 분석하여 Video VLM이 사용할 수 있는 입력 데이터로 변환하는 코드입니다.
+AI-Hub CCTV MP4/XML을 선별하고, 프레임·이벤트 후보·VLM 입력 매니페스트로 변환한 코드와 생성 산출물을 정리합니다.
 
-## Processing Pipeline
+## 처리 흐름
 
 ```text
-Raw CCTV Videos & XML
-        |
-        v
-Dataset Selection
-        |
-        v
-XML Event Analysis
-        |
-        v
-Key Frame Extraction
-        |
-        v
-VLM Input JSON Generation
-        |
-        v
-Development / Test Split
+MP4/XML 선별 및 중복 제거
+        ↓
+원본 영상 무결성 확인
+        ↓
+프레임 추출·리사이징·시간 기록
+        ↓
+XML 이벤트 시간 후보 생성
+        ↓
+16-frame VLM 입력 생성
+        ↓
+검토 목록 및 데이터셋 리포트 생성
 ```
 
-## File Descriptions
+## 코드 위치
 
-### 1. Data Collection & Selection
+기존 브랜치의 300/400 데이터 처리 코드는 이 디렉터리 바로 아래에 있습니다.
 
-| File | Description |
+| 위치 | 역할 |
 |---|---|
-| `merge_zip.py` | 분할 압축 데이터 병합 |
-| `select_dataset_300.py` | 4개 이상행동 유형에서 총 300개 영상 선별 |
-| `select_normal_100.py` | 정상 이용 영상 100개 선별 |
-| `finalize_anomaly_300.py` | 이상행동 데이터셋 구성 및 정리 |
-| `finalize_dataset_400.py` | 이상행동·정상행동 데이터셋 통합 |
+| `select_dataset_300.py`, `select_normal_100.py` | 기존 이상행동·정상행동 선별 |
+| `video_preprocessing_300.py`, `preprocess_normal_100.py` | 프레임 전처리 |
+| `extract_event_times_300.py`, `create_segments_300.py` | XML 이벤트 후보 생성 |
+| `make_baseline_inputs.py`, `make_segment_inputs.py` | B0/B1 및 B2/B3 입력 구성 |
+| `merge_vlm_inputs_400.py`, `finalize_dataset_400.py` | 400개 입력 통합 |
 
-### 2. XML & Event Processing
+외장 SSD의 통합 worker pipeline은 [`worker_pipeline/`](worker_pipeline/)에 원본 파일명 그대로 추가했습니다.
 
-| File | Description |
+| 파일 | 역할 |
 |---|---|
-| `xml_analysis.py` | XML 어노테이션 구조 분석 |
-| `extract_event_times_300.py` | XML 기반 사건 발생 시간 추출 |
-| `create_segments_300.py` | 이벤트 후보 구간 생성 |
+| `config.py` | worker·경로·수량 설정 |
+| `select_dataset.py` | AI-Hub 유형별 MP4/XML 쌍 선별 |
+| `preprocess_worker.py` | worker별 프레임 전처리 및 B0~B3 입력 생성 |
+| `run_vlm.py` | 전처리 입력을 이용한 단일 worker 추론 |
+| `validate_vlm_output.py` | VLM 결과 구조 검증 |
 
-XML에서 추출한 시간은 모델 입력 후보 구간을 구성하기 위한 것입니다. XML 후보가 곧 수동 검수로 확정된 정답을 의미하지는 않습니다.
+두 계열의 코드는 작성 시점과 데이터 구성(300/400, 신규 500/정상 100)이 다르므로 이름이 비슷하다고 자동으로 합치지 않았습니다.
 
-### 3. Frame Extraction
+## 생성 산출물
 
-| File | Description |
-|---|---|
-| `video_preprocessing_300.py` | 이상행동 영상 프레임 전처리 |
-| `extract_normal_purchase.py` | 정상 구매 영상 추출 |
-| `preprocess_normal_100.py` | 정상 영상 전처리 |
+공개용 경로가 정리된 실제 산출물은 [`../data/manifests/processed/`](../data/manifests/processed/)에 있습니다.
 
-프레임 추출 및 선택 과정을 통해 영상당 16개 Key Frame을 사용하는 실험 입력을 구성했습니다.
+- `metadata_public.csv`, `video_info_public.csv`, `event_frames_public.csv`
+- `frames_metadata.csv`, `frames_metadata_300.csv`
+- `event_times.csv`, `event_times_300.csv`
+- `segments_300.csv`, `segments_review_300.csv`, `segments_review_checked_300.csv`
+- `vlm_inputs_16frames.json`, `vlm_inputs_300.json`
+- `vlm_output_schema.json`, `vlm_request_example.json`
 
-### 4. VLM Input Generation
+검증 리포트는 [`../validation/artifacts/`](../validation/artifacts/)에 있습니다.
 
-| File | Description |
-|---|---|
-| `create_vlm_inputs_300.py` | 이상행동 영상 VLM 입력 JSON 생성 |
-| `create_normal_vlm_inputs.py` | 정상 영상 VLM 입력 JSON 생성 |
-| `merge_vlm_inputs_400.py` | 이상행동 및 정상행동 입력 병합 |
-| `add_duration.py` | 영상 길이 메타데이터 추가 |
-| `make_baseline_inputs.py` | B0·B1 전체 영상 기반 입력 생성 |
-| `make_segment_inputs.py` | B2·B3 후보 구간 기반 입력 생성 |
-| `make_dev_test_split.py` | 촬영 그룹 기반 dev/test 분할 |
+## 확인된 데이터 구성
 
-## Dataset Summary
+- 기존 입력 산출물: 이상행동 300개 + 정상행동 100개
+- 영상별 VLM 참조: 16프레임
+- XML에서 자동 추출한 이벤트 구간은 후보이며, 수동 검토 전에는 확정 정답이 아님
+- 750개 선별·분할 기록은 [`../data/manifests/selection_750/`](../data/manifests/selection_750/)에 보존
 
-| Item | Count |
-|---|---:|
-| Total videos | 400 |
-| Abnormal videos | 300 |
-| Normal videos | 100 |
-| Full-video Key Frames | 6,400 |
-| XML candidate segments | 363 |
-| Segment-based Key Frames | 5,808 |
+## 실행 시 주의
 
-## Input Data Format
-
-VLM 입력 JSON은 영상 식별자, 구간 식별자, 영상 길이 및 프레임 정보를 포함하도록 구성했습니다.
-
-```json
-{
-  "video_id": "example_video",
-  "segment_id": "example_segment",
-  "duration_sec": 60.0,
-  "frames": [
-    {
-      "frame_id": "f_0000",
-      "timestamp_sec": 0.0,
-      "frame_path": "data/frames/example/frame_0000.jpg"
-    }
-  ]
-}
-```
-
-위 데이터는 형식 설명을 위한 예시입니다.
-
-## Path Configuration
-
-**실행 전 사용자 환경에 맞게 모든 입력·출력 경로를 확인하고 수정해야 합니다.**
-
-특히 다음 경로를 확인하세요.
-
-- 원본 MP4 데이터가 저장된 위치
-- XML 어노테이션 파일 위치
-- 추출한 JPG 프레임 저장 위치
-- 메타데이터 CSV 저장 위치
-- VLM 입력 JSON 저장 위치
-
-일부 코드에는 개발 당시 사용한 로컬 디렉터리 또는 외장 SSD 경로가 포함되어 있을 수 있습니다.
-
-파일을 실행하기 전에 `Path(...)`, `ROOT`, `BASE_DIR`, `DATA_DIR`, `OUTPUT_DIR` 등 경로 관련 설정을 확인하세요. 실제 변수명은 파일마다 다를 수 있습니다.
-
-원본 데이터의 접근 권한과 디렉터리 구조가 동일하지 않으면 코드를 그대로 실행할 수 없습니다.
-
-## Notes
-
-- 데이터셋 원본은 본 저장소에 포함되지 않습니다.
-- XML 후보 이벤트는 수동 검수된 Ground Truth와 구분해야 합니다.
-- 데이터 분할은 영상 ID에서 추정한 촬영 그룹을 기준으로 구성했습니다.
-- 재현 실험에서는 데이터 분할과 랜덤 시드를 고정하는 것을 권장합니다.
+원본 MP4/XML과 프레임은 로컬에 있어야 합니다. 공개 저장소의 매니페스트에는 상대화된 경로가 들어 있으므로, 실제 실행 전에 데이터 루트와 맞추세요. XML의 이벤트 시간은 모델 입력을 구성하는 후보 정보이며, 정답 라벨로 자동 승격하지 않습니다.

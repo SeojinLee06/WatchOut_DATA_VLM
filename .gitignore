@@ -205,6 +205,19 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# WatchOut raw/private data. Keep AI-Hub source files outside this repository.
+*.mp4
+*.xml
+*.jpg
+*.jpeg
+*.png
+dataset/videos/
+dataset/labels/
+dataset/processed/frames/
+raw_training/
+raw_normal/
+.DS_Store
+
 # Ruff stuff:
 .ruff_cache/
 

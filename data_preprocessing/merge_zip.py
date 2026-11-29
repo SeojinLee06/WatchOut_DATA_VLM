@@ -1,5 +1,6 @@
 from pathlib import Path
 from collections import defaultdict
+import os
 import unicodedata
 import zipfile
 import shutil
@@ -9,14 +10,7 @@ import re
 # 1. 데이터 폴더 경로
 # ==========================================
 
-folder = Path(
-    "/Volumes/SSB 010-3362-8464/"
-    "생성형AI/"
-    "238-2.실내(편의점,_매장)_사람_이상행동_데이터 8/"
-    "01-1.정식개방데이터/"
-    "Validation/"
-    "02.라벨링데이터"
-)
+folder = Path(os.environ.get("WATCHOUT_LABEL_ARCHIVE_DIR", "source/labels"))
 
 if not folder.exists():
     raise FileNotFoundError(f"폴더를 찾을 수 없습니다: {folder}")
