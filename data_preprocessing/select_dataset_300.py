@@ -1,9 +1,10 @@
 from pathlib import Path
 import csv
+import os
 import shutil
 import unicodedata
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI")
+BASE = Path(os.environ.get("WATCHOUT_SOURCE_ROOT", "source"))
 DATASET = BASE / "WatchOut_dataset"
 
 CATEGORIES = {

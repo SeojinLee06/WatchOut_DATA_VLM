@@ -1,9 +1,10 @@
 from pathlib import Path
+import os
 import shutil
 import json
 import csv
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 OUTPUT = BASE / "inference_ready_400"
 
 # 원본 파일은 유지하고 메타데이터만 복사

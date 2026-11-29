@@ -1,8 +1,9 @@
 from pathlib import Path
 import json
+import os
 from collections import Counter
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 
 ABNORMAL_PATH = BASE / "processed/vlm_inputs_300.json"
 NORMAL_PATH = BASE / "normal/processed/vlm_inputs_normal_100.json"

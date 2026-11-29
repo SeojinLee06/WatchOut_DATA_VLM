@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import xml.etree.ElementTree as ET
 from collections import Counter
 
@@ -6,10 +7,7 @@ from collections import Counter
 # 1. 데이터 경로
 # ==========================================
 
-BASE_DIR = Path(
-    "/Volumes/SSB 010-3362-8464/"
-    "생성형AI/WatchOut_dataset"
-)
+BASE_DIR = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 
 LABEL_DIR = BASE_DIR / "labels"
 

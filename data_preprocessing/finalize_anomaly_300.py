@@ -1,9 +1,10 @@
 from pathlib import Path
 import csv
 import json
+import os
 import shutil
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI/WatchOut_dataset")
+BASE = Path(os.environ.get("WATCHOUT_DATASET_ROOT", "dataset"))
 PROCESSED = BASE / "processed"
 OUTPUT = BASE / "inference_ready"
 

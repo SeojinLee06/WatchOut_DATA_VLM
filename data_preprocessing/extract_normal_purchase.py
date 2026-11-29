@@ -1,9 +1,10 @@
 from pathlib import Path, PurePosixPath
+import os
 import zipfile
 import unicodedata
 import shutil
 
-BASE = Path("/Volumes/SSB 010-3362-8464/생성형AI")
+BASE = Path(os.environ.get("WATCHOUT_SOURCE_ROOT", "source"))
 
 
 def normalize(text):
