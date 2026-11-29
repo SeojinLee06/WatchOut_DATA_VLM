@@ -16,7 +16,7 @@ Qwen3-VL 기반으로 16개 프레임을 입력해 CCTV 이상행동을 분석�
 
 - `run_vlm.py`: 전체 영상 입력 추론
 - `run_vlm_b2.py`: 이벤트 후보 구간 입력 추론
-- `validate_vlm_output.py`: 출력 JSON, 시간, 근거 frame 검증
+- [`validation/validate_vlm_output.py`](validation/validate_vlm_output.py): 출력 JSON, 시간, 근거 frame 검증
 
 외장 SSD에서 확인한 Mac Studio 실행본은 [`scripts/macstudio/`](scripts/macstudio/)에 있습니다.
 
@@ -46,7 +46,7 @@ B2/B3의 프레임 선택 방식은 [`README_B2B3.md`](README_B2B3.md)에 실제
 
 - [`experiments/dev80/`](experiments/dev80/): dev80 실험 매니페스트, 입력 JSON, B0 결과 JSONL
 - [`experiments/selection_750/`](experiments/selection_750/): 750개 분할에서 생성한 B2/B3·B4/B5 입력과 요약
-- [`../evaluation/results/`](../evaluation/results/): Mac Studio 및 B4/B5/B6 JSONL 결과와 평가 CSV
+- [`evaluation/results/`](evaluation/results/): Mac Studio 및 B4/B5/B6 JSONL 결과와 평가 CSV
 
 실제 결과 파일은 모델 성능을 새로 계산한 예시가 아니라 외장 SSD에 저장되어 있던 실행 산출물입니다.
 
@@ -69,4 +69,4 @@ python VLM/scripts/macstudio/run_vlm_batch.py \
 
 ## 출력 검증
 
-모델 출력의 JSON 구조가 유효하다는 것과 사건 판단이 실제 영상에서 맞다는 것은 다릅니다. 구조 검증은 `validate_vlm_output.py`로, 사건 정확도·근거·오탐은 [`../evaluation/README.md`](../evaluation/README.md)의 평가 흐름으로 구분합니다.
+모델 출력의 JSON 구조가 유효하다는 것과 사건 판단이 실제 영상에서 맞다는 것은 다릅니다. 구조 검증은 [`validation/README.md`](validation/README.md)로, 사건 정확도·근거·오탐은 [`evaluation/README.md`](evaluation/README.md)의 평가 흐름으로 구분합니다.

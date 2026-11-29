@@ -11,7 +11,7 @@
 | `manifests/normal/` | 정상행동 선별 및 프레임 메타데이터 |
 | `manifests/selection_750/` | 750개 선별·분할·dev/test·B4/B5 준비 CSV |
 | `manifests/existing_video_ids_400.csv` | 신규 선별 때 중복 제거에 사용한 기존 ID 목록 |
-| `../validation/artifacts/` | 데이터셋 무결성 검증 리포트 |
+| `validation/artifacts/` | 데이터셋 무결성 검증 리포트 |
 
 ## 경로 정리
 

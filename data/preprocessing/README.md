@@ -53,7 +53,7 @@ XML 이벤트 시간 후보 생성
 - `vlm_inputs_16frames.json`, `vlm_inputs_300.json`
 - `vlm_output_schema.json`, `vlm_request_example.json`
 
-검증 리포트는 [`../../validation/artifacts/`](../../validation/artifacts/)에 있습니다.
+검증 리포트는 [`../validation/artifacts/`](../validation/artifacts/)에 있습니다.
 
 ## 확인된 데이터 구성
 
