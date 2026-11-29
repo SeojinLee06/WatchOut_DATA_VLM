@@ -163,7 +163,7 @@ WatchOut_Preprocessing/
 │   ├── promptA.txt
 │   ├── promptB.txt
 │   └── promptC.txt
-├── existing_video_ids_400.csv
+├── existing_video_ids_400.csv  # 로컬 입력, 저장소에는 포함하지 않음
 └── README.md
 ```
 
@@ -248,11 +248,9 @@ export WATCHOUT_WORKER_ID=B
 
 ### 6.1 기존 400개 영상 ID 준비
 
-`existing_video_ids_400.csv`를 프로젝트 루트에 저장합니다.
+기존 400개 영상의 ID 목록은 데이터 파일이므로 저장소에 포함하지 않습니다.
 
-이 CSV에는 기존에 사용한 400개의 고유 `video_id`가 포함되어 있습니다.
-
-새 데이터 선별 시 해당 ID와 중복되는 영상은 제외됩니다.
+`select_dataset.py`를 실행하기 전에 로컬 프로젝트 루트에 `existing_video_ids_400.csv`를 준비하세요. 이 파일에는 기존에 사용한 400개의 고유 `video_id`가 포함되어 있으며, 새 데이터 선별 시 해당 ID와 중복되는 영상은 제외됩니다.
 
 ### 6.2 신규 500개 선별
 
