@@ -24,11 +24,12 @@ JSON/JSONL 구조 검증
 
 | 파트 | 문서 | 내용 |
 |---|---|---|
-| 데이터 전처리 | [`data/data_preprocessing/README.md`](data/data_preprocessing/README.md) | 선별, XML 이벤트 후보, 프레임, VLM 입력 생성 |
+| 데이터 전처리 | [`data/preprocessing/README.md`](data/preprocessing/README.md) | 선별, XML 이벤트 후보, 프레임, VLM 입력 생성 |
 | VLM 추론 | [`VLM/README.md`](VLM/README.md) | Qwen3-VL/MLX-VLM 실행 코드와 B0~B6 실험 |
 | 프롬프트 | [`VLM/prompts/README.md`](VLM/prompts/README.md) | Prompt A/B/C 및 B4/B5/B6 변형 |
-| 평가 | [`evaluation/README.md`](evaluation/README.md) | 추론 JSONL을 CSV 지표와 오류 분석으로 변환 |
-| 검증 | [`validation/README.md`](validation/README.md) | 데이터·입력·출력 구조 검증과 보존된 리포트 |
+| VLM 평가 | [`VLM/evaluation/README.md`](VLM/evaluation/README.md) | 추론 JSONL을 CSV 지표와 오류 분석으로 변환 |
+| 데이터 검증 | [`data/validation/README.md`](data/validation/README.md) | 원본·전처리 입력과 데이터셋 무결성 검증 |
+| VLM 출력 검증 | [`VLM/validation/README.md`](VLM/validation/README.md) | VLM JSON 출력의 필드·시간·근거 검증 |
 | 생성 산출물 | [`data/README.md`](data/README.md) | 공개 가능한 CSV/JSON/JSONL 산출물 정책 |
 
 ## 확인된 작업 범위
@@ -45,18 +46,18 @@ JSON/JSONL 구조 검증
 
 ```text
 .
-├── data/                         # 생성 CSV/JSON/JSONL와 전처리 코드
-│   └── data_preprocessing/       # 기존 전처리 코드와 통합 worker pipeline
-├── VLM/                          # 추론 코드, 프롬프트, 입력·결과 실험 기록
-├── evaluation/                   # 평가 코드와 실제 결과 파일
-├── validation/                   # 검증 코드와 보존된 검증 리포트
-├── VLM/prompts/                  # 실제 사용 프롬프트와 실험별 변형
+├── data/                         # 생성 산출물, 전처리 코드, 데이터 검증
+│   ├── preprocessing/            # 기존 전처리 코드와 통합 worker pipeline
+│   └── validation/               # 원본·입력·데이터셋 검증과 리포트
+├── VLM/                          # 추론 코드, 프롬프트, 평가·출력 검증
+│   ├── evaluation/               # VLM 평가 코드와 실제 결과 파일
+│   └── validation/               # VLM JSON 출력 검증 코드
 └── README.md
 ```
 
 ## 라벨 표기 주의
 
-원본 데이터 분류와 실험 시점에 따라 유기 행동이 `dumping` 또는 `abandonment`로 표기되어 있습니다. `data/data_preprocessing`의 일부 worker prompt는 `dumping`을 사용하고, 기존 VLM prompt와 평가 CSV는 `abandonment`를 사용하는 기록이 있습니다. 두 표기를 하나의 정답 체계로 임의 변환하지 않고, 각 실험 산출물의 원래 표기를 보존했습니다.
+원본 데이터 분류와 실험 시점에 따라 유기 행동이 `dumping` 또는 `abandonment`로 표기되어 있습니다. `data/preprocessing`의 일부 worker prompt는 `dumping`을 사용하고, 기존 VLM prompt와 평가 CSV는 `abandonment`를 사용하는 기록이 있습니다. 두 표기를 하나의 정답 체계로 임의 변환하지 않고, 각 실험 산출물의 원래 표기를 보존했습니다.
 
 ## 공개 범위
 
