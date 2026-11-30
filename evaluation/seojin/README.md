@@ -4,11 +4,13 @@
 
 ## 실행
 
-Python 3.9 이상에서 검수 정답과 모델 출력 파일을 준비한 뒤 실행한다.
+Python 3.9 이상에서 검수 정답과 모델 출력 파일을 준비한 뒤 실행한다. 추가 패키지는 필요 없다.
 
 ```sh
 python WatchOut_ensemble.py --final final.jsonl --b0 B0_A_inference.jsonl --b1 B1_B_inference.jsonl --observe observe.jsonl --gt test100_GT_reviewed.csv --count 100 --out results_new
 ```
+
+`--out` 아래에 실행 시각이 붙은 폴더가 생기고, 그 안에 `per_video.csv`, `owner_queue.csv`, `summary.json`이 저장된다. `--gt`를 주면 `test{count}_metrics.csv`도 함께 저장된다. 없는 보조 파일(`--b0`, `--b1`, `--observe`)은 생략할 수 있으며, 생략하면 후속 단계 점수가 달라진다.
 
 ## 결과
 
@@ -17,3 +19,22 @@ python WatchOut_ensemble.py --final final.jsonl --b0 B0_A_inference.jsonl --b1 B
 - per_video.csv — 영상별 단계별 예측 및 근거 카메라
 - owner_queue.csv — 경보 영상 39개를 같은 시간대로 묶은 점주 검토 목록 16건
 - test100_metrics.csv — 단계별 채점 결과. F1은 0~1 범위
+
+## 다른 담당분 추가 (예: 수빈 150개)
+
+같은 스크립트를 `--count 150`으로 실행하고, 결과를 `evaluation/<이름>/results/`에 같은 파일명으로 둔다.
+
+```sh
+python evaluation/seojin/WatchOut_ensemble.py --final final.jsonl --b0 B0_A_inference.jsonl --b1 B1_B_inference.jsonl --observe observe.jsonl --gt test150_GT_reviewed.csv --count 150 --out results_new
+```
+
+```
+evaluation/soobin/
+├── README.md
+└── results/
+    ├── per_video.csv
+    ├── owner_queue.csv
+    └── test150_metrics.csv
+```
+
+`--final`에는 `final.jsonl`, `final_per_video_blind.csv`, 결과 ZIP 중 하나를 넣는다. GT 열 이름이 `reviewed_class`가 아니면 `--gt-column`으로 지정한다. 담당분 점수는 각 폴더에 따로 두고, 250개 통합 점수는 두 결과를 같은 기준으로 다시 채점해 별도로 기록한다.

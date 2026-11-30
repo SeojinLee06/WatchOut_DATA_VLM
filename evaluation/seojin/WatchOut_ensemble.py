@@ -340,6 +340,13 @@ def main():
         writer.writeheader()
         writer.writerows(queue)
     (folder/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    if args.gt:
+        with (folder/f"test{args.count}_metrics.csv").open("w",encoding="utf-8-sig",newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["method","videos","exact","alarm_tp","alarm_fp","alarm_fn","alarm_f1","type_micro_f1","type_macro_f1"])
+            for s,m in report["metrics"].items():
+                b = m["binary"]
+                writer.writerow([s,m["scored"],m["exact"],b["tp"],b["fp"],b["fn"],b["f1"],m["type_micro"]["f1"],m["type_macro_f1"]])
     print(f"점주 확인 목록 · 영상 경보 {report['owner_queue']['alerted_videos']}개 → 시간대별 카드 {alert_groups}건, 보류만 있는 시간대 {len(queue)-alert_groups}건")
     print(f"owner_queue.csv · per_video.csv · summary.json 저장 완료 · {folder}")
 
