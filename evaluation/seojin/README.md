@@ -22,19 +22,22 @@ python WatchOut_ensemble.py --final final.jsonl --b0 B0_A_inference.jsonl --b1 B
 
 ## 다른 담당분 추가 (예: 수빈 150개)
 
-같은 스크립트를 `--count 150`으로 실행하고, 결과를 `evaluation/<이름>/results/`에 같은 파일명으로 둔다.
+같은 스크립트를 `--count 150`으로 실행하고, 결과를 `evaluation/<이름>/results/`에 같은 파일명으로 둔다. 원본 입력(`final.jsonl`, `observe.jsonl`, 정답 CSV)은 `evaluation/<이름>/inputs/`에 둔다.
 
 ```sh
-python evaluation/seojin/WatchOut_ensemble.py --final final.jsonl --b0 B0_A_inference.jsonl --b1 B1_B_inference.jsonl --observe observe.jsonl --gt test150_GT_reviewed.csv --count 150 --out results_new
+python evaluation/seojin/WatchOut_ensemble.py --final final.jsonl --gt GT_test150_soobin_final_with_status.csv --gt-column gt_event_type --count 150 --out results_new
 ```
 
-```
-evaluation/soobin/
-├── README.md
-└── results/
-    ├── per_video.csv
-    ├── owner_queue.csv
-    └── test150_metrics.csv
+B0·B1·observe 결과가 있으면 `--b0`, `--b1`, `--observe`로 함께 넣는다. 검수 상태가 `reviewed` 또는 `verified`인 정답만 채점하고, `uncertain`은 제외한다.
+
+## 팀 250개 통합
+
+서진 100개와 수빈 150개 사이에도 같은 장면의 다른 카메라 영상이 있다(14쌍). 담당분 점수를 더하지 말고, 입력을 합쳐 `evaluation/team250.py`로 한 번에 다시 채점한다. 저장소 루트에서 실행한다.
+
+```sh
+python evaluation/team250.py --final evaluation/seojin/inputs/final.jsonl evaluation/soobin/inputs/final.jsonl --observe evaluation/seojin/inputs/observe.jsonl --gt evaluation/seojin/inputs/test100_GT.csv evaluation/soobin/inputs/GT_test150_soobin_final_with_status.csv --out evaluation/team250/results_new
 ```
 
-`--final`에는 `final.jsonl`, `final_per_video_blind.csv`, 결과 ZIP 중 하나를 넣는다. GT 열 이름이 `reviewed_class`가 아니면 `--gt-column`으로 지정한다. 담당분 점수는 각 폴더에 따로 두고, 250개 통합 점수는 두 결과를 같은 기준으로 다시 채점해 별도로 기록한다.
+수빈 쪽 observe·B0·B1 결과가 있으면 각 옵션 뒤에 파일을 이어서 넣는다. 결과 폴더의 `per_video.csv`, `owner_queue.csv`, `test250_metrics.csv`(불확실 제외 시 실제 채점 수는 summary.json의 gt_excluded 참고)를 `evaluation/team250/results/`에 올린다.
+
+`inputs/`의 서진 파일만으로 실행하면 구버전 B0·B1 결합 단계가 빠져 서진 100개의 후속 경보가 39/72가 아니라 35/72로 나온다. 같은 조건으로 비교하려면 테스트 영상의 구버전 B0(`B0_A_inference.jsonl`)·B1(`B1_B_inference.jsonl`) 결과를 `--b0`, `--b1`로 함께 넣고, 넣지 못했으면 결과에 그 사실을 적는다.
