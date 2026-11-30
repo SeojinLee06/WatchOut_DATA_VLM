@@ -238,7 +238,7 @@ def load_gt(path, column, ids):
                 raise ValueError(f"GT 중복 ID: {vid}")
             seen.add(vid)
             label = normalize(row[column].strip().lower())
-            if "review_status" in row and row["review_status"].strip().lower() != "reviewed":
+            if "review_status" in row and row["review_status"].strip().lower() not in {"reviewed", "verified"}:
                 continue
             if label in {"", "uncertain", "unclear"}:
                 continue
